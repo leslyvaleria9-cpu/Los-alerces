@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1B5E20" />
+  <title>Portal | Los Alerces F.C.</title>
+  <meta name="description" content="Portal móvil de socios y jugadores del Club Los Alerces F.C." />
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/mobile.css" />
+</head>
+<body class="app">
+  <header class="app-header">
+    <div class="app-header__brand">
+      <img src="/assets/logo.svg" alt="Escudo Los Alerces F.C." width="42" height="42" />
+      <div class="app-header__identidad">
+        <span class="app-header__eyebrow">Club Social y Deportivo</span>
+        <strong class="app-header__nombre">Los Alerces F.C.</strong>
+      </div>
+    </div>
+    <button class="app-header__logout" type="button" data-action="logout" aria-label="Cerrar sesión">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <path d="M9 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M16 17l5-5-5-5M21 12H9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+  </header>
+
+  <main class="app-main">
+    <section class="view view--active" data-view="inicio">
+      <div class="hero">
+        <p class="hero__eyebrow">Bienvenido</p>
+        <h1 class="hero__title" data-role="saludo">Hola, socio</h1>
+        <p class="hero__text">Toda la información del club en la palma de tu mano.</p>
+        <div class="hero__estado">
+          <span class="hero__estado-label">Estado de cuota</span>
+          <span class="badge badge--pending" data-role="hero-cuota">Consultando…</span>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <article class="stat-card">
+          <span class="stat-card__label">Posición en la tabla</span>
+          <strong class="stat-card__value" data-role="stat-posicion">-</strong>
+          <span class="stat-card__hint">Torneo ANFA Biobío</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-card__label">Partidos jugados</span>
+          <strong class="stat-card__value" data-role="stat-partidos">-</strong>
+          <span class="stat-card__hint">Temporada actual</span>
+        </article>
+      </div>
+
+      <section class="panel">
+        <div class="panel__header">
+          <h2 class="panel__title">Próximos partidos</h2>
+        </div>
+        <div class="match-list" data-role="lista-partidos">
+          <p class="empty">Cargando calendario…</p>
+        </div>
+      </section>
+    </section>
+
+    <section class="view" data-view="tabla">
+      <div class="panel">
+        <div class="panel__header">
+          <h2 class="panel__title">Tabla de posiciones</h2>
+          <span class="panel__hint">Liga ANFA</span>
+        </div>
+        <div class="table-wrap">
+          <table class="table table--compact">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th class="table__club">Club</th>
+                <th>PJ</th>
+                <th>DG</th>
+                <th>PTS</th>
+              </tr>
+            </thead>
+            <tbody data-role="tabla-body">
+              <tr><td colspan="5" class="empty">Cargando tabla…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" data-view="cuota">
+      <div class="panel panel--cuota">
+        <div class="panel__header">
+          <h2 class="panel__title">Mi cuota</h2>
+          <span class="badge badge--pending" data-role="cuota-badge">Consultando…</span>
+        </div>
+
+        <div class="cuota-resumen">
+          <p class="cuota-resumen__label">Periodo actual</p>
+          <p class="cuota-resumen__valor" data-role="cuota-periodo">-</p>
+          <p class="cuota-resumen__nota" data-role="cuota-nota">Historial de pagos registrados en el club.</p>
+        </div>
+
+        <div class="historial" data-role="historial">
+          <p class="empty">Cargando historial…</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" data-view="estadisticas">
+      <div class="panel">
+        <div class="panel__header">
+          <h2 class="panel__title">Estadísticas</h2>
+          <span class="panel__hint">Los Alerces F.C.</span>
+        </div>
+
+        <div class="stat-grid stat-grid--tres">
+          <article class="stat-card stat-card--min">
+            <span class="stat-card__label">Goles a favor</span>
+            <strong class="stat-card__value" data-role="stat-gf">-</strong>
+          </article>
+          <article class="stat-card stat-card--min">
+            <span class="stat-card__label">Goles en contra</span>
+            <strong class="stat-card__value" data-role="stat-gc">-</strong>
+          </article>
+          <article class="stat-card stat-card--min">
+            <span class="stat-card__label">Diferencia</span>
+            <strong class="stat-card__value" data-role="stat-dg">-</strong>
+          </article>
+        </div>
+
+        <h3 class="panel__subtitle">Goleadores</h3>
+        <ol class="scorer-list" data-role="goleadores">
+          <li class="empty">Cargando goleadores…</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <nav class="app-nav" aria-label="Navegación principal">
+    <button class="app-nav__item app-nav__item--active" type="button" data-tab="inicio" aria-current="page">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+        <path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+      </svg>
+      <span>Inicio</span>
+    </button>
+    <button class="app-nav__item" type="button" data-tab="tabla">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+        <path d="M4 5h16M4 12h16M4 19h16M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+      </svg>
+      <span>Tabla</span>
+    </button>
+    <button class="app-nav__item app-nav__item--cuota" type="button" data-tab="cuota">
+      <span class="app-nav__badge" data-role="nav-cuota-badge" hidden></span>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7" />
+        <path d="M3 10h18M7 15h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+      </svg>
+      <span>Mi Cuota</span>
+    </button>
+    <button class="app-nav__item" type="button" data-tab="estadisticas">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+        <path d="M5 20V10M12 20V4M19 20v-7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+      </svg>
+      <span>Estadísticas</span>
+    </button>
+  </nav>
+
+  <div class="toast" data-role="toast" role="status" aria-live="polite"></div>
+
+  <script defer src="/js/api.js"></script>
+  <script defer src="/js/ui.js"></script>
+  <script defer src="/js/auth.js"></script>
+  <script defer src="/js/mobile.js"></script>
+</body>
+</html>

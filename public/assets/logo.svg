@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Escudo Club Los Alerces F.C.">
+  <defs>
+    <linearGradient id="alercesVerde" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2E7D32" />
+      <stop offset="1" stop-color="#1B5E20" />
+    </linearGradient>
+  </defs>
+  <path d="M64 6l46 16v38c0 30-20 51-46 62C38 111 18 90 18 60V22z" fill="url(#alercesVerde)" stroke="#FBC02D" stroke-width="5" />
+  <path d="M64 30l9 18 20 3-14 14 3 20-18-9-18 9 3-20-14-14 20-3z" fill="#FBC02D" />
+  <text x="64" y="100" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">1951</text>
+</svg>

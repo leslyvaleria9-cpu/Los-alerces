@@ -1,0 +1,49 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: alerces-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root_secret
+      MYSQL_DATABASE: los_alerces
+      MYSQL_USER: alerces
+      MYSQL_PASSWORD: alerces_secret
+      TZ: America/Santiago
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --default-time-zone=-04:00
+    ports:
+      - "3306:3306"
+    volumes:
+      - alerces_mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-ualerces", "-palerces_secret"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  mongo:
+    image: mongo:6
+    container_name: alerces-mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: alerces
+      MONGO_INITDB_ROOT_PASSWORD: alerces_secret
+      TZ: America/Santiago
+    ports:
+      - "27017:27017"
+    volumes:
+      - alerces_mongo:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+
+  
+
+volumes:
+  alerces_mysql:
+  alerces_mongo:
+  

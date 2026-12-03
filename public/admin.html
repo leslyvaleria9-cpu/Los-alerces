@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Panel de Gestión | Los Alerces F.C.</title>
+  <meta name="description" content="Panel administrativo del Club Los Alerces F.C." />
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body class="admin">
+  <header class="admin__topbar">
+    <div class="admin__brand">
+      <img src="/assets/logo.svg" alt="Escudo Los Alerces F.C." width="42" height="42" />
+      <div>
+        <span class="admin__eyebrow">Los Alerces F.C. &middot; Fundado en 1951</span>
+        <strong class="admin__title">Panel de Gestión</strong>
+      </div>
+    </div>
+    <div class="admin__user">
+      <span class="admin__user-rol" data-role="admin-user-rol">Invitado</span>
+      <span class="admin__user-run" data-role="admin-user-run">-</span>
+      <button class="btn btn--ghost btn--small" type="button" data-action="logout">Salir</button>
+    </div>
+  </header>
+
+  <div class="admin__body">
+    <aside class="admin__sidebar" aria-label="Secciones del panel">
+      <nav class="admin__nav">
+        <button class="admin__nav-item admin__nav-item--active" type="button" data-admin-tab="jugadores" data-require-roles="1,2,3,4">
+          <span>Jugadores</span>
+        </button>
+        <button class="admin__nav-item" type="button" data-admin-tab="cuotas" data-require-roles="1,2,7">
+          <span>Cuotas y comprobantes</span>
+        </button>
+        <button class="admin__nav-item" type="button" data-admin-tab="traspasos" data-require-roles="1,2">
+          <span>Traspasos</span>
+        </button>
+        <button class="admin__nav-item" type="button" data-admin-tab="campeonato">
+          <span>Campeonato</span>
+        </button>
+        <button class="admin__nav-item" type="button" data-admin-tab="egresos" data-require-roles="1,2,7">
+          <span>Egresos</span>
+        </button>
+      </nav>
+
+      <div class="admin__sidebar-nota">
+        <p class="admin__sidebar-titulo">Reparto por traspaso</p>
+        <ul class="admin__reparto">
+          <li><span>Club</span><strong>50%</strong></li>
+          <li><span>Asociación Biobío</span><strong>25%</strong></li>
+          <li><span>ANFA</span><strong>25%</strong></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="admin__content">
+      <div class="admin__denied" data-role="admin-denied" hidden>
+        <h2>Acceso restringido</h2>
+        <p>Su rol no cuenta con permisos para el panel de gestión.</p>
+        <a class="btn btn--primary" href="/">Ir al portal de socios</a>
+      </div>
+
+      <section class="admin__section admin__section--active" data-admin-view="jugadores">
+        <header class="admin__section-head">
+          <div>
+            <p class="admin__eyebrow">Plantel</p>
+            <h2 class="admin__heading">Registro de jugadores</h2>
+          </div>
+          <span class="admin__tag">Validación etaria automática (31 de diciembre)</span>
+        </header>
+
+        <div class="admin__grid">
+          <article class="card" data-require-roles="1,2,3">
+            <div class="card__header">
+              <h3 class="card__title">Nuevo jugador</h3>
+            </div>
+            <form id="form-jugador" class="form-grid" novalidate>
+              <label class="field">
+                <span class="field__label">RUN</span>
+                <input class="input" name="run" placeholder="20123456-7" required />
+              </label>
+              <label class="field">
+                <span class="field__label">Correo</span>
+                <input class="input" type="email" name="correo" placeholder="jugador@losalerces.cl" required />
+              </label>
+              <label class="field">
+                <span class="field__label">Clave inicial (opcional)</span>
+                <input class="input" type="password" name="password" placeholder="Mínimo 8 caracteres" />
+              </label>
+              <label class="field">
+                <span class="field__label">Fecha de nacimiento</span>
+                <input class="input" type="date" name="fecha_nacimiento" required />
+              </label>
+              <label class="field">
+                <span class="field__label">Categoría</span>
+                <select class="select" name="id_categoria" required>
+                  <option value="1">Sub-15 (máx. 15)</option>
+                  <option value="2">Sub-17 (máx. 17)</option>
+                  <option value="3" selected>Sub-19 (máx. 19)</option>
+                  <option value="4">Adulto</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field__label">Tipo de jugador</span>
+                <select class="select" name="tipo_jugador">
+                  <option value="FORMATIVO">Formativo</option>
+                  <option value="PROFESIONAL">Profesional</option>
+                  <option value="HONORARIO">Honorario</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field__label">Sueldo de ayuda (CLP)</span>
+                <input class="input" type="number" name="sueldo_ayuda" min="0" step="1000" value="0" />
+              </label>
+              <label class="field">
+                <span class="field__label">Habilitación</span>
+                <select class="select" name="estado_habilitacion">
+                  <option value="HABILITADO">Habilitado</option>
+                  <option value="INHABILITADO">Inhabilitado</option>
+                  <option value="SUSPENDIDO">Suspendido</option>
+                </select>
+              </label>
+              <div class="form-grid__actions">
+                <button class="btn btn--primary" type="submit">Registrar jugador</button>
+              </div>
+            </form>
+          </article>
+
+          <article class="card card--wide">
+            <div class="card__header">
+              <h3 class="card__title">Plantel registrado</h3>
+              <button class="btn btn--ghost btn--small" type="button" data-refresh="jugadores">Actualizar</button>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>RUN</th>
+                    <th>Categoría</th>
+                    <th>Nacimiento</th>
+                    <th>Condición</th>
+                    <th>Habilitación</th>
+                  </tr>
+                </thead>
+                <tbody id="tabla-jugadores">
+                  <tr><td colspan="5" class="empty">Cargando plantel…</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="admin__section" data-admin-view="cuotas">
+        <header class="admin__section-head">
+          <div>
+            <p class="admin__eyebrow">Tesorería</p>
+            <h2 class="admin__heading">Pago de cuotas y comprobantes</h2>
+          </div>
+          <span class="admin__tag">Folio correlativo &middot; QR &middot; SHA-256</span>
+        </header>
+
+        <div class="admin__grid">
+          <article class="card">
+            <div class="card__header">
+              <h3 class="card__title">Registrar pago</h3>
+            </div>
+            <form id="form-cuota" class="form-grid" novalidate>
+              <label class="field field--full">
+                <span class="field__label">RUN del socio</span>
+                <input class="input" name="rut" placeholder="12345678-5" required />
+              </label>
+              <label class="field">
+                <span class="field__label">Mes</span>
+                <select class="select" name="mes" required>
+                  <option value="1">Enero</option>
+                  <option value="2">Febrero</option>
+                  <option value="3">Marzo</option>
+                  <option value="4">Abril</option>
+                  <option value="5">Mayo</option>
+                  <option value="6">Junio</option>
+                  <option value="7">Julio</option>
+                  <option value="8">Agosto</option>
+                  <option value="9">Septiembre</option>
+                  <option value="10">Octubre</option>
+                  <option value="11">Noviembre</option>
+                  <option value="12">Diciembre</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field__label">Año</span>
+                <input class="input" type="number" name="anio" min="2000" max="2100" required />
+              </label>
+              <label class="field field--full">
+                <span class="field__label">Monto (CLP)</span>
+                <input class="input" type="number" name="monto" min="1" step="100" placeholder="15000" required />
+              </label>
+              <div class="form-grid__actions">
+                <button class="btn btn--primary" type="submit">Registrar y emitir comprobante</button>
+              </div>
+            </form>
+          </article>
+
+          <article class="card card--wide">
+            <div class="card__header">
+              <h3 class="card__title">Resultado de la operación</h3>
+            </div>
+            <div class="result" data-role="cuota-resultado">
+              <p class="empty">Aún no se registran pagos en esta sesión.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="admin__section" data-admin-view="traspasos">
+        <header class="admin__section-head">
+          <div>
+            <p class="admin__eyebrow">Dirección</p>
+            <h2 class="admin__heading">Traspasos y ventas de jugadores</h2>
+          </div>
+          <span class="admin__tag">Reparto 50 / 25 / 25</span>
+        </header>
+
+        <div class="admin__grid">
+          <article class="card">
+            <div class="card__header">
+              <h3 class="card__title">Nueva operación</h3>
+            </div>
+            <form id="form-traspaso" class="form-grid" novalidate>
+              <label class="field">
+                <span class="field__label">ID del jugador</span>
+                <input class="input" type="number" name="id_jugador" min="1" required />
+              </label>
+              <label class="field">
+                <span class="field__label">Tipo de operación</span>
+                <select class="select" name="tipo_operacion">
+                  <option value="VENTA">Venta</option>
+                  <option value="PRESTAMO">Préstamo</option>
+                  <option value="TRANSFERENCIA">Transferencia</option>
+                </select>
+              </label>
+              <label class="field field--full">
+                <span class="field__label">Club contraparte</span>
+                <input class="input" name="club_contraparte" placeholder="Deportivo Coronel" required />
+              </label>
+              <label class="field field--full">
+                <span class="field__label">Monto total (CLP)</span>
+                <input class="input" type="number" name="monto_total" min="1" step="1000" placeholder="1000000" required />
+              </label>
+              <div class="result result--inline" data-role="traspaso-preview">
+                <p class="empty">Ingrese un monto para ver el reparto.</p>
+              </div>
+              <div class="form-grid__actions">
+                <button class="btn btn--primary" type="submit">Procesar traspaso</button>
+              </div>
+            </form>
+          </article>
+
+          <article class="card card--wide">
+            <div class="card__header">
+              <h3 class="card__title">Operaciones registradas</h3>
+              <button class="btn btn--ghost btn--small" type="button" data-refresh="traspasos">Actualizar</button>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Jugador</th>
+                    <th>Operación</th>
+                    <th>Contraparte</th>
+                    <th>Total</th>
+                    <th>Club</th>
+                    <th>Biobío</th>
+                    <th>ANFA</th>
+                  </tr>
+                </thead>
+                <tbody id="tabla-traspasos">
+                  <tr><td colspan="7" class="empty">Cargando operaciones…</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="admin__section" data-admin-view="campeonato">
+        <header class="admin__section-head">
+          <div>
+            <p class="admin__eyebrow">Competencia</p>
+            <h2 class="admin__heading">Campeonato y calendario</h2>
+          </div>
+          <span class="admin__tag">Consulta pública</span>
+        </header>
+
+        <div class="admin__grid">
+          <article class="card">
+            <div class="card__header">
+              <h3 class="card__title">Tabla de posiciones</h3>
+            </div>
+            <div class="table-wrap">
+              <table class="table table--compact">
+                <thead>
+                  <tr><th>#</th><th>Club</th><th>PJ</th><th>DG</th><th>PTS</th></tr>
+                </thead>
+                <tbody id="tabla-campeonato">
+                  <tr><td colspan="5" class="empty">Cargando tabla…</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="card card--wide">
+            <div class="card__header">
+              <h3 class="card__title">Calendario</h3>
+              <button class="btn btn--ghost btn--small" type="button" data-refresh="campeonato">Actualizar</button>
+            </div>
+            <div class="match-list" data-role="admin-partidos">
+              <p class="empty">Cargando calendario…</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="admin__section" data-admin-view="egresos">
+        <header class="admin__section-head">
+          <div>
+            <p class="admin__eyebrow">Tesorería</p>
+            <h2 class="admin__heading">Egresos del club</h2>
+          </div>
+          <span class="admin__tag">Hash SHA-256 de respaldo</span>
+        </header>
+
+        <div class="admin__grid">
+          <article class="card">
+            <div class="card__header">
+              <h3 class="card__title">Registrar egreso</h3>
+            </div>
+            <form id="form-egreso" class="form-grid" novalidate>
+              <label class="field field--full">
+                <span class="field__label">Tipo de egreso</span>
+                <input class="input" name="tipo_egreso" placeholder="Arbitraje, transporte, utilería…" required />
+              </label>
+              <label class="field">
+                <span class="field__label">Monto (CLP)</span>
+                <input class="input" type="number" name="monto" min="1" step="100" required />
+              </label>
+              <label class="field">
+                <span class="field__label">Valor UTM (CLP)</span>
+                <input class="input" type="number" name="valor_utm" min="0" step="100" required />
+              </label>
+              <div class="form-grid__actions">
+                <button class="btn btn--primary" type="submit">Registrar egreso</button>
+              </div>
+            </form>
+          </article>
+
+          <article class="card card--wide">
+            <div class="card__header">
+              <h3 class="card__title">Egresos registrados</h3>
+              <button class="btn btn--ghost btn--small" type="button" data-refresh="egresos">Actualizar</button>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr><th>Tipo</th><th>Monto</th><th>UTM</th><th>Fecha</th><th>Hash</th></tr>
+                </thead>
+                <tbody id="tabla-egresos">
+                  <tr><td colspan="5" class="empty">Cargando egresos…</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" data-role="toast" role="status" aria-live="polite"></div>
+
+  <script defer src="/js/api.js"></script>
+  <script defer src="/js/ui.js"></script>
+  <script defer src="/js/auth.js"></script>
+  <script defer src="/js/admin.js"></script>
+</body>
+</html>

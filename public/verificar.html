@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Verificación de comprobante | Los Alerces F.C.</title>
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/css/main.css" />
+</head>
+<body class="auth">
+  <main class="auth__card auth__card--compact">
+    <div class="auth__brand">
+      <img class="auth__logo" src="/assets/logo.svg" alt="Escudo Los Alerces F.C." width="58" height="58" />
+      <div>
+        <p class="auth__eyebrow">Verificación digital</p>
+        <h1 class="auth__title">Comprobante de cuota</h1>
+      </div>
+    </div>
+
+    <p class="verify__estado" data-role="verify-estado">Consultando el registro del club...</p>
+
+    <dl class="verify">
+      <div class="verify__row"><dt>Folio</dt><dd data-role="verify-folio">-</dd></div>
+      <div class="verify__row"><dt>Periodo</dt><dd data-role="verify-periodo">-</dd></div>
+      <div class="verify__row"><dt>Monto</dt><dd data-role="verify-monto">-</dd></div>
+      <div class="verify__row"><dt>Fecha de pago</dt><dd data-role="verify-fecha">-</dd></div>
+      <div class="verify__row"><dt>Socio</dt><dd data-role="verify-socio">-</dd></div>
+      <div class="verify__row"><dt>Hash SHA-256</dt><dd class="verify__hash" data-role="verify-hash">-</dd></div>
+    </dl>
+
+    <p class="auth__subtitle verify__nota">
+      Este documento fue emitido electrónicamente por el Club Los Alerces F.C. La validación
+      compara el hash registrado con el hash impreso en el comprobante original.
+    </p>
+
+    <a class="btn btn--primary btn--block" href="/">Volver al portal</a>
+  </main>
+
+  <script defer src="/js/api.js"></script>
+  <script defer src="/js/verificar.js"></script>
+</body>
+</html>

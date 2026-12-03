@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ingreso | Club Los Alerces F.C.</title>
+  <meta name="description" content="Acceso al Sistema Integrado de Gestión Web y Móvil del Club Los Alerces F.C." />
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/css/main.css" />
+</head>
+<body class="auth">
+  <div class="auth__bg" aria-hidden="true">
+    <span class="auth__shape auth__shape--one"></span>
+    <span class="auth__shape auth__shape--two"></span>
+    <span class="auth__shape auth__shape--three"></span>
+  </div>
+
+  <main class="auth__card">
+    <div class="auth__brand">
+      <img class="auth__logo" src="/assets/logo.svg" alt="Escudo Club Los Alerces F.C." width="66" height="66" />
+      <div>
+        <p class="auth__eyebrow">Fundado en 1951 &middot; Coronel</p>
+        <h1 class="auth__title">Los Alerces F.C.</h1>
+      </div>
+    </div>
+
+    <p class="auth__subtitle">Sistema Integrado de Gestión Web y Móvil</p>
+
+    <div class="auth__alert" data-role="login-error" role="alert" hidden></div>
+
+    <form class="auth__form" data-login-form novalidate>
+      <label class="field">
+        <span class="field__label">RUN o correo electrónico</span>
+        <input class="input" name="identificador" autocomplete="username" placeholder="12345678-5 o socio@losalerces.cl" required />
+      </label>
+
+      <label class="field">
+        <span class="field__label">Contraseña</span>
+        <input class="input" type="password" name="password" autocomplete="current-password" placeholder="Ingrese su contraseña" required />
+      </label>
+
+      <button class="btn btn--primary btn--block" type="submit" data-role="login-submit">Ingresar</button>
+    </form>
+
+    <section class="auth__demo" aria-label="Cuentas de demostración">
+      <p class="auth__demo-title">Cuentas demo (Alpha)</p>
+      <button class="auth__demo-item" type="button" data-demo="socio@losalerces.cl|Socio123!">
+        <strong>Socio</strong><span>socio@losalerces.cl / Socio123!</span>
+      </button>
+      <button class="auth__demo-item" type="button" data-demo="admin@losalerces.cl|Admin123!">
+        <strong>Administrador</strong><span>admin@losalerces.cl / Admin123!</span>
+      </button>
+      <button class="auth__demo-item" type="button" data-demo="entrenador@losalerces.cl|Entrenador123!">
+        <strong>Entrenador</strong><span>entrenador@losalerces.cl / Entrenador123!</span>
+      </button>
+      <button class="auth__demo-item" type="button" data-demo="tesorero@losalerces.cl|Tesorero123!">
+        <strong>Tesorero</strong><span>tesorero@losalerces.cl / Tesorero123!</span>
+      </button>
+    </section>
+
+    <p class="auth__footer">
+      <a href="/admin">Acceso panel de gestión</a>
+      <span aria-hidden="true">&middot;</span>
+      <a href="/">Portal de socios</a>
+    </p>
+  </main>
+
+  <div class="toast" data-role="toast" role="status" aria-live="polite"></div>
+
+  <script defer src="/js/api.js"></script>
+  <script defer src="/js/ui.js"></script>
+  <script defer src="/js/auth.js"></script>
+  <script defer src="/js/login.js"></script>
+</body>
+</html>
